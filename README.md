@@ -1,33 +1,33 @@
-[Click here to view the Project Report (PDF)](./RapportProjet.pdf)
+# Segments of the French housing market
 
-## 📌 Project Overview
-This project focuses on segmenting the French real estate market using official **DVF (Demandes de Valeurs Foncières)** data. By applying unsupervised machine learning, we identify distinct market clusters and detect pricing anomalies to distinguish between genuine real estate opportunities and data entry errors.
+Groups the homes sold in France in 2024 into market segments, then finds the sales whose price does not fit their
+segment. Source: the public register of property sales (DVF), 921,191 homes after cleaning.
 
-## 🛠 Methodology
-The analysis follows a rigorous data science pipeline:
-1. **Data Ingestion & Cleaning:** Filtering raw DVF data to focus on residential properties, handling multi-lot transactions, and removing non-comparable goods.
-2. **Feature Engineering:** Calculation of price per square meter (€/m²) and geographical encoding.
-3. **Dimensionality Reduction:** Use of **PCA** (Principal Component Analysis) to handle multi-dimensional data.
-4. **Clustering:** Implementation of **K-Means** to stratify the market into 5 homogeneous groups.
-5. **Anomaly Detection:** Use of **Isolation Forest** to identify outliers with extreme price-to-surface ratios.
+| Segment | Median price per m² | Average size | Houses | Homes |
+|---|---|---|---|---|
+| Paris and close suburbs | 9,757 € | 57 m² | 5% | 35,975 |
+| Expensive cities | 5,592 € | 55 m² | 14% | 119,488 |
+| Large houses | 3,640 € | 123 m² | 95% | 107,723 |
+| Mid-price flats | 2,750 € | 55 m² | 14% | 221,830 |
+| Mixed, lower price | 2,203 € | 85 m² | 68% | 149,305 |
+| Rural houses | 1,607 € | 102 m² | 96% | 286,870 |
 
+**Main lesson:** the strongest "bargains" found, such as Paris flats at 300 € per m², are not bargains. They are most
+likely special sales (life annuity, sale within a family) or input errors. The method is a good data quality filter, not
+a list of investments.
 
+**Skills shown:** Python, pandas, PCA, K-Means, Isolation Forest, UMAP, work on a large public data set.
 
-## 📊 Key Results
-* **5 Market Clusters:** Ranging from Cluster 0 (Premium/Parisian markets) to Cluster 1 (Rural areas).
-* **Outlier Identification:** Detection of extreme "discounts" (> 95%) in high-value areas, highlighting potential data inconsistencies.
+## How it works
 
-## 📂 Project Structure
-* **src/**: Python source files (.py) for cleaning and modeling.
-* **notebooks/**: Main analysis notebook (Colab compatible).
-* **rapport2_NathanW_RobinK_AlexandruN.pdf**: Full technical report.
-* **README.md**: Project documentation.
+1. Cleaning and filtering of the raw sales (`01`, `02`)
+2. 17 variables: price per m², size, rooms, land, local price levels (`03`)
+3. PCA, then MiniBatch K-Means on the first three components (`04`, `05`)
+4. Profile of each segment (`06`)
+5. Isolation Forest inside each segment, 3% of homes flagged (`07`, `08`)
 
-## 🚀 How to use
-1. **View Report:** Read the [Full PDF Report](./rapport2_NathanW_RobinK_AlexandruN.pdf).
-2. **Run the Analysis:** Click the "Open in Colab" badge at the top to execute the code.
+The silhouette score is 0.33: the segments are useful, but they overlap. The segment names in the table are ours.
 
-## 👥 Authors
-* **Nathan W.**
-* **Robin K.**
-* **Alexandru N.**
+Full report, in French: [`RapportProjet.pdf`](RapportProjet.pdf).
+
+Team project at CY Tech: Nathan Wohl, Robin Khatib, Alexandru Nitescu.
